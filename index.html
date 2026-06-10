@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disenosys – Student Exit Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1A3066;
+    --gold: #C8A84B;
+    --light: #e8eaef;
+    --white: #ffffff;
+    --bg: #f0f2f7;
+    --error: #e74c3c;
+    --text: #1f2937;
+    --muted: #6b7280;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    padding: 40px 20px 80px;
+    color: var(--text);
+  }
+  .wrapper { max-width: 760px; margin: 0 auto; }
+
+  .header { text-align: center; margin-bottom: 36px; animation: fadeDown 0.5s ease; }
+  .logo-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 16px; }
+  .logo-mark { width: 42px; height: 42px; background: var(--navy); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); }
+  .logo-name { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; color: var(--navy); }
+  .logo-name span { color: var(--gold); }
+  .logo-sub { font-size: 11px; color: var(--muted); letter-spacing: 0.5px; }
+  .header h1 { font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+  .header h1 em { display: block; font-style: normal; font-size: 12px; font-family: 'DM Sans', sans-serif; font-weight: 400; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .divider { width: 56px; height: 3px; background: linear-gradient(90deg, var(--gold), var(--navy)); border-radius: 2px; margin: 14px auto 0; }
+
+  .card { background: var(--white); border-radius: 18px; padding: 36px; margin-bottom: 18px; box-shadow: 0 2px 24px rgba(26,48,102,0.07); border: 1px solid rgba(26,48,102,0.05); animation: fadeUp 0.5s ease both; }
+  .card:nth-child(1){animation-delay:0.05s} .card:nth-child(2){animation-delay:0.1s}
+  .card:nth-child(3){animation-delay:0.15s} .card:nth-child(4){animation-delay:0.2s}
+  .card:nth-child(5){animation-delay:0.25s}
+
+  .sec-label { font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; display: flex; align-items: center; gap: 10px; }
+  .sec-label::after { content: ''; flex: 1; height: 1px; background: var(--light); }
+  .hint { font-size: 13px; color: var(--muted); margin-bottom: 20px; line-height: 1.6; }
+
+  .fg { margin-bottom: 20px; }
+  .fg:last-child { margin-bottom: 0; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  label { display: block; font-size: 13px; font-weight: 500; color: var(--navy); margin-bottom: 7px; }
+  label .req { color: var(--gold); }
+
+  input[type=text], input[type=email], input[type=tel], input[type=date], select, textarea {
+    width: 100%; padding: 11px 14px;
+    border: 1.5px solid var(--light); border-radius: 10px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text);
+    background: #fafbfc; outline: none; appearance: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--navy); background: #fff; box-shadow: 0 0 0 3px rgba(26,48,102,0.08); }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231A3066' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center; padding-right: 36px; cursor: pointer; }
+  textarea { resize: vertical; min-height: 96px; line-height: 1.65; }
+
+  .err { font-size: 12px; color: var(--error); margin-top: 5px; display: none; }
+  .fe input, .fe select, .fe textarea { border-color: var(--error) !important; }
+  .fe .err { display: block; }
+
+  /* PROGRAM TABLE */
+  .prog-table { width: 100%; border-collapse: collapse; }
+  .prog-table thead tr th { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--navy); padding: 0 12px 12px; text-align: left; border-bottom: 2px solid var(--light); }
+  .prog-table tbody tr { border-bottom: 1px solid var(--light); transition: background 0.15s; }
+  .prog-table tbody tr:last-child { border-bottom: none; }
+  .prog-table tbody tr:hover { background: rgba(26,48,102,0.02); }
+  .prog-table td { padding: 13px 12px; vertical-align: middle; }
+  .td-check { width: 36px; text-align: center; }
+  .prog-cb { width: 18px; height: 18px; cursor: pointer; accent-color: var(--navy); }
+  .prog-name { font-size: 14px; font-weight: 500; color: var(--text); }
+  .prog-code { font-size: 11px; color: var(--gold); font-weight: 600; letter-spacing: 0.5px; margin-top: 2px; }
+  .td-date { width: 150px; }
+  .td-date input[type=date] { padding: 8px 10px; font-size: 13px; background: #f5f6f9; border-color: var(--light); }
+  .td-date input[type=date]:disabled { opacity: 0.35; cursor: not-allowed; background: #f0f2f7; }
+  .prog-table tbody tr.row-active .td-date input { background: #fff; border-color: rgba(26,48,102,0.2); }
+  .bundle-tag { display: inline-block; font-size: 10px; font-weight: 700; background: var(--navy); color: #fff; border-radius: 4px; padding: 2px 7px; letter-spacing: 0.5px; margin-left: 8px; vertical-align: middle; }
+  .bundle-row .prog-name { color: var(--navy); }
+  .section-divider { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); padding: 14px 12px 6px; background: #f8f9fb; border-bottom: 1px solid var(--light); }
+
+  /* RATING */
+  .stars { display: flex; gap: 6px; flex-wrap: wrap; }
+  .star-opt input { display: none; }
+  .star-opt label { width: 42px; height: 42px; border: 1.5px solid var(--light); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; color: var(--muted); cursor: pointer; background: #fafbfc; margin: 0; transition: all 0.15s; }
+  .star-opt input:checked + label { background: var(--navy); border-color: var(--navy); color: #fff; transform: scale(1.06); box-shadow: 0 4px 12px rgba(26,48,102,0.22); }
+  .star-opt label:hover { border-color: var(--navy); color: var(--navy); }
+  .rating-ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 5px; }
+
+  .consent-box { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 12px; background: rgba(200,168,75,0.07); border: 1px solid rgba(200,168,75,0.3); margin-top: 18px; }
+  .consent-box input[type=checkbox] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--navy); flex-shrink: 0; cursor: pointer; }
+  .consent-box p { font-size: 13px; color: #374151; line-height: 1.6; }
+  .consent-box strong { color: var(--navy); }
+
+  .submit-btn { width: 100%; padding: 16px; background: var(--navy); color: #fff; border: none; border-radius: 12px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: background 0.2s, transform 0.15s, box-shadow 0.2s; }
+  .submit-btn:hover { background: #142553; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(26,48,102,0.28); }
+  .submit-btn:active { transform: translateY(0); }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .sending-msg { text-align: center; font-size: 14px; color: var(--muted); margin-top: 12px; display: none; }
+
+  .success-screen { display: none; text-align: center; padding: 60px 32px; animation: fadeUp 0.5s ease; }
+  .tick-circle { width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, var(--navy), #2d5abd); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; box-shadow: 0 8px 24px rgba(26,48,102,0.28); }
+  .tick-circle svg { width: 30px; height: 30px; }
+  .success-screen h2 { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--navy); margin-bottom: 10px; }
+  .success-screen p { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: 420px; margin: 0 auto; }
+  .success-screen .gold { color: var(--gold); font-weight: 600; }
+
+  .footer { text-align: center; margin-top: 28px; font-size: 12px; color: var(--muted); line-height: 2; }
+
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeUp   { from{opacity:0;transform:translateY(18px)}  to{opacity:1;transform:translateY(0)} }
+
+  @media(max-width:600px){
+    .card{padding:24px 16px;}
+    .row2{grid-template-columns:1fr;}
+    .prog-table thead{display:none;}
+    .prog-table tbody tr{display:block;padding:14px 0;border-bottom:1px solid var(--light);}
+    .prog-table td{display:block;padding:4px 0;}
+    .td-check{text-align:left;}
+    .td-date{width:100%;}
+    .td-date input{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="header">
+    <div class="logo-row">
+      <div class="logo-mark"></div>
+      <div>
+        <div class="logo-name">Diseño<span>sys</span>™</div>
+        <div class="logo-sub">An ISO 9001:2015 Certified Company</div>
+      </div>
+    </div>
+    <h1><em>Program Completion</em>Student Exit Form</h1>
+    <div class="divider"></div>
+  </div>
+
+  <div id="formWrap">
+
+  <!-- 1. PERSONAL INFO -->
+  <div class="card">
+    <div class="sec-label">Personal Information</div>
+    <div class="row2">
+      <div class="fg">
+        <label>Full Name <span class="req">*</span></label>
+        <input type="text" id="fullName" name="Full Name" placeholder="Your full name" oninput="updateConsentName()">
+        <div class="err">Please enter your full name</div>
+      </div>
+      <div class="fg">
+        <label>Email Address <span class="req">*</span></label>
+        <input type="email" id="email" name="Email" placeholder="your@email.com">
+        <div class="err">Please enter a valid email</div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="fg">
+        <label>Phone Number <span class="req">*</span></label>
+        <input type="tel" id="phone" name="Phone" placeholder="+91 00000 00000">
+        <div class="err">Please enter your phone number</div>
+      </div>
+      <div class="fg">
+        <label>LinkedIn Profile URL</label>
+        <input type="text" id="linkedin" name="LinkedIn" placeholder="linkedin.com/in/yourname">
+      </div>
+    </div>
+    <div class="row2">
+      <div class="fg">
+        <label>Engineering Degree <span class="req">*</span></label>
+        <select id="degree" name="Degree">
+          <option value="">Select degree</option>
+          <option>B.E. / B.Tech – Mechanical</option>
+          <option>B.E. / B.Tech – Automobile</option>
+          <option>B.E. / B.Tech – Other</option>
+          <option>Diploma – Mechanical</option>
+          <option>M.E. / M.Tech</option>
+          <option>Other</option>
+        </select>
+        <div class="err">Please select your degree</div>
+      </div>
+      <div class="fg">
+        <label>Current Status <span class="req">*</span></label>
+        <select id="empStatus" name="Current Status">
+          <option value="">Select status</option>
+          <option>Placed – Through Disenosys</option>
+          <option>Placed – Independently</option>
+          <option>Actively Job Seeking</option>
+          <option>Pursuing Higher Studies</option>
+          <option>Other</option>
+        </select>
+        <div class="err">Please select your current status</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. PROGRAMS + DATES -->
+  <div class="card">
+    <div class="sec-label">Programs Completed &amp; Dates</div>
+    <p class="hint">Select every program / course you completed and fill in the start and end dates.</p>
+
+    <table class="prog-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Program / Course</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="4" class="section-divider">Bundled Programs</td></tr>
+
+        <tr class="bundle-row" id="row-biw">
+          <td class="td-check"><input class="prog-cb" type="checkbox" id="cb-biw" name="Program: PG Diploma BIW" onchange="toggleRow('biw')"></td>
+          <td><div class="prog-name">PG Diploma – Body in White <span class="bundle-tag">BIW</span></div><div class="prog-code">DSST01 · DSST02 · DSPT04 · DSBW01 · DSBW02 | 4 Months</div></td>
+          <td class="td-date"><input type="date" id="start-biw" name="PG Diploma BIW – Start Date" disabled></td>
+          <td class="td-date"><input type="date" id="end-biw" name="PG Diploma BIW – End Date" disabled></td>
+        </tr>
+
+        <tr class="bundle-row" id="row-trims">
+          <td class="td-check"><input class="prog-cb" type="checkbox" id="cb-trims" name="Program: PG Diploma Plastic Trims" onchange="toggleRow('trims')"></td>
+          <td><div class="prog-name">PG Diploma – Plastic Trims <span class="bundle-tag">TRIMS</span></div><div class="prog-code">DSST01 · DSST02 · DSPT04 · DSPT01 · DSPT02 | 4 Months</div></td>
+          <td class="td-date"><input type="date" id="start-trims" name="PG Diploma Trims – Start Date" disabled></td>
+          <td class="td-date"><input type="date" id="end-trims" name="PG Diploma Trims – End Date" disabled></td>
+        </tr>
+
+        <tr class="bundle-row" id="row-masters">
+          <td class="td-check"><input class="prog-cb" type="checkbox" id="cb-masters" name="Program: Masters Program" onchange="toggleRow('masters')"></td>
+          <td><div class="prog-name">Masters Program <span class="bundle-tag">MASTERS</span></div><div class="prog-code">All 9 Courses | 8 Months</div></td>
+          <td class="td-date"><input type="date" id="start-masters" name="Masters – Start Date" disabled></td>
+          <td class="td-date"><input type="date" id="end-masters" name="Masters – End Date" disabled></td>
+        </tr>
+
+        <tr><td colspan="4" class="section-divider">Individual Courses</td></tr>
+
+        <tr id="row-dsst01">
+          <td class="td-check"><input class="prog-cb" type="checkbox" id="cb-dsst01" name="Course: DSST01" onchange="toggleRow('dsst01')"></td>
+          <td><div class="prog-name">CATIA V5 Foundations</div><div class="prog-code">DSST01 | 5 Weeks</div></td>
+          <td class="td-date"><input type="date" id="start-dsst01" name="DSST01 – Start Date" disabled></td>
+          <td class="td-date"><input type="date" id="end-dsst01" name="DSST01 – End Date" disabled></td>
+        </tr>
+
+        <tr id="row-dsst02">
+          <td class="td-check"><input class="prog-cb" type="checkbox" id="cb-dsst02" name="Course: DSST02" onchange="toggleRow('dsst02')"></td>
+          <td><div class="prog-name">Advanced CATIA Surfacing</div><div class="prog-code">DSST02 | 6 Weeks</div></td>
+          <td class="td-date"><input type="date" id="start-dsst02" name="DSST02 – Start Date" disabled></td>
+          <td class="td-date"><input type="date" id="end-dsst02" name="DSST02 – End Date" disabled></td>
+        </tr>
+
+        <tr id="row-dspt04">
+          <td class="td-check"><input class="prog-cb" type="checkbox" id="cb-dspt04" name="Course: DSPT04" onchange="toggleRow('dspt04')"></td>
+          <td><div class="prog-name">Surface Remastering</div><div class="prog-code">DSPT04 | 5 Weeks</div></td>
+          <td class="td-date"><input type="date" id="start-dspt04" name="DSPT04 – Start Date" disabled></td>
+          <td class="td-date"><input type="date" id="end-dspt04" name="DSPT04 – End Date" disabled></td>
+        </tr>
+
+        <tr id="row-dspt01">
+          <td class="td-check"><input class="prog-cb" type="checkbox" id="cb-dspt01" name="Course: DSPT01" onchange="toggleRow('dspt01')"></td>
+          <td><div class="prog-name">Fundamentals of Plastic Trims</div><div class="prog-code">DSPT01 | 5 Weeks</div></td>
+          <td class="td-date"><input type="date" id="start-dspt01" name="DSPT01 – Start Date" disabled></td>
+          <td class="td-date"><input type="date" id="end-dspt01" name="DSPT01 – End Date" disabled></td>
+        </tr>
+
+        <tr id="row-dspt02">
+          <td class="td-check"><input class="prog-cb" type="checkbox" id="cb-dspt02" name="Course: DSPT02" onchange="toggleRow('dspt02')"></td>
+          <td><div class="prog-name">Closed Volume &amp; Engineering Features</div><div class="prog-code">DSPT02 | 5 Weeks</div></td>
+          <td class="td-date"><input type="date" id="start-dspt02" name="DSPT02 – Start Date" disabled></td>
+          <td class="td-date"><input type="date" id="end-dspt02" name="DSPT02 – End Date" disabled></td>
+        </tr>
+
+        <tr id="row-dspt03">
+          <td class="td-check"><input class="prog-cb" type="checkbox" id="cb-dspt03" name="Course: DSPT03" onchange="toggleRow('dspt03')"></td>
+          <td><div class="prog-name">Solid Remastering</div><div class="prog-code">DSPT03 | 3 Weeks</div></td>
+          <td class="td-date"><input type="date" id="start-dspt03" name="DSPT03 – Start Date" disabled></td>
+          <td class="td-date"><input type="date" id="end-dspt03" name="DSPT03 – End Date" disabled></td>
+        </tr>
+
+        <tr id="row-dsbw01">
+          <td class="td-check"><input class="prog-cb" type="checkbox" id="cb-dsbw01" name="Course: DSBW01" onchange="toggleRow('dsbw01')"></td>
+          <td><div class="prog-name">Fundamentals of Automotive BIW</div><div class="prog-code">DSBW01 | 4 Weeks</div></td>
+          <td class="td-date"><input type="date" id="start-dsbw01" name="DSBW01 – Start Date" disabled></td>
+          <td class="td-date"><input type="date" id="end-dsbw01" name="DSBW01 – End Date" disabled></td>
+        </tr>
+
+        <tr id="row-dsbw02">
+          <td class="td-check"><input class="prog-cb" type="checkbox" id="cb-dsbw02" name="Course: DSBW02" onchange="toggleRow('dsbw02')"></td>
+          <td><div class="prog-name">BIW Brackets &amp; Reinforcements</div><div class="prog-code">DSBW02 | 3 Weeks</div></td>
+          <td class="td-date"><input type="date" id="start-dsbw02" name="DSBW02 – Start Date" disabled></td>
+          <td class="td-date"><input type="date" id="end-dsbw02" name="DSBW02 – End Date" disabled></td>
+        </tr>
+
+        <tr id="row-dscd01">
+          <td class="td-check"><input class="prog-cb" type="checkbox" id="cb-dscd01" name="Course: DSCD01" onchange="toggleRow('dscd01')"></td>
+          <td><div class="prog-name">Concept Design &amp; Master Sections</div><div class="prog-code">DSCD01 | 4 Weeks</div></td>
+          <td class="td-date"><input type="date" id="start-dscd01" name="DSCD01 – Start Date" disabled></td>
+          <td class="td-date"><input type="date" id="end-dscd01" name="DSCD01 – End Date" disabled></td>
+        </tr>
+
+      </tbody>
+    </table>
+    <div class="err" id="progErr" style="margin-top:10px;">Please select at least one program</div>
+  </div>
+
+  <!-- 3. FEEDBACK -->
+  <div class="card">
+    <div class="sec-label">Program Feedback</div>
+
+    <div class="fg">
+      <label>Overall Program Rating <span class="req">*</span></label>
+      <div class="stars">
+        <div class="star-opt"><input type="radio" name="Overall Rating" id="r1" value="1"><label for="r1">1</label></div>
+        <div class="star-opt"><input type="radio" name="Overall Rating" id="r2" value="2"><label for="r2">2</label></div>
+        <div class="star-opt"><input type="radio" name="Overall Rating" id="r3" value="3"><label for="r3">3</label></div>
+        <div class="star-opt"><input type="radio" name="Overall Rating" id="r4" value="4"><label for="r4">4</label></div>
+        <div class="star-opt"><input type="radio" name="Overall Rating" id="r5" value="5"><label for="r5">5</label></div>
+        <div class="star-opt"><input type="radio" name="Overall Rating" id="r6" value="6"><label for="r6">6</label></div>
+        <div class="star-opt"><input type="radio" name="Overall Rating" id="r7" value="7"><label for="r7">7</label></div>
+        <div class="star-opt"><input type="radio" name="Overall Rating" id="r8" value="8"><label for="r8">8</label></div>
+        <div class="star-opt"><input type="radio" name="Overall Rating" id="r9" value="9"><label for="r9">9</label></div>
+        <div class="star-opt"><input type="radio" name="Overall Rating" id="r10" value="10"><label for="r10">10</label></div>
+      </div>
+      <div class="rating-ends"><span>Poor</span><span>Excellent</span></div>
+      <div class="err" id="ratingErr">Please select a rating</div>
+    </div>
+
+    <div class="fg">
+      <label>How did the Disenosys curriculum prepare you for real industry work? <span class="req">*</span></label>
+      <textarea id="q1" name="Industry Readiness" placeholder="Share specific skills, tools, or projects from the program that you feel confident applying on the job…"></textarea>
+      <div class="err">Please answer this question</div>
+    </div>
+
+    <div class="fg">
+      <label>Describe a moment during the program where you felt a significant skill breakthrough. <span class="req">*</span></label>
+      <textarea id="q2" name="Skill Breakthrough" placeholder="Think about a topic, project or session that changed how you think about automotive design…"></textarea>
+      <div class="err">Please answer this question</div>
+    </div>
+
+    <div class="fg">
+      <label>How would you describe the quality of mentorship and support from Disenosys? <span class="req">*</span></label>
+      <textarea id="q3" name="Mentorship Quality" placeholder="Think about mentor availability, session quality, doubt-clearing, and guidance throughout…"></textarea>
+      <div class="err">Please answer this question</div>
+    </div>
+
+    <div class="fg">
+      <label>Compared to where you started, how much has your confidence in automotive design grown? <span class="req">*</span></label>
+      <textarea id="q4" name="Confidence Growth" placeholder="Describe where you were before the program and where you feel you are today in skills and job readiness…"></textarea>
+      <div class="err">Please answer this question</div>
+    </div>
+
+    <div class="fg">
+      <label>What would you tell a friend who is considering joining Disenosys? <span class="req">*</span></label>
+      <textarea id="q5" name="Recommendation to Peers" placeholder="Imagine a fellow engineer asking — 'Is Disenosys worth it?' What would you say?"></textarea>
+      <div class="err">Please answer this question</div>
+    </div>
+
+    <div class="fg">
+      <label>What can we do better? (Your honest suggestions)</label>
+      <textarea id="q6" name="Suggestions for Improvement" placeholder="Any area of the curriculum, delivery, or support you feel can be improved for future batches…"></textarea>
+    </div>
+
+    <div class="fg">
+      <label>Would you recommend Disenosys to peers?</label>
+      <select id="recommend" name="Would Recommend">
+        <option value="">Select an option</option>
+        <option>Definitely Yes — I already have</option>
+        <option>Yes — I would recommend</option>
+        <option>Maybe — Depends on their goals</option>
+        <option>Not sure yet</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- 4. TESTIMONIAL -->
+  <div class="card">
+    <div class="sec-label">Your Testimonial</div>
+    <p class="hint">Your testimonial will be featured on our website, brochures, LinkedIn, and placement drives. A strong testimonial from you directly supports your own credibility as a Disenosys-trained engineer.</p>
+
+    <div class="fg">
+      <label>Write your testimonial <span class="req">*</span></label>
+      <textarea id="testimonial" name="Testimonial" style="min-height:130px;" placeholder="In your own words — describe your Disenosys journey. What skills did you gain, how did the program shape you as an engineer, and what are you looking forward to in your career?"></textarea>
+      <div class="err">Please write a testimonial</div>
+    </div>
+
+    <div class="fg">
+      <label>Permission to use your photo?</label>
+      <select id="photoConsent" name="Photo Permission">
+        <option value="">Select an option</option>
+        <option>Yes – Use my LinkedIn profile photo</option>
+        <option>Yes – I will send a photo to hr@disenosys.com</option>
+        <option>No – Text-only testimonial is fine</option>
+      </select>
+    </div>
+
+    <div class="consent-box">
+      <input type="checkbox" id="consent" name="Consent Given" value="Yes">
+      <p>I, <strong id="consentName">the student</strong>, confirm that the information provided is accurate and consent to Disenosys using my feedback and testimonial for training, marketing, and placement-related communications across digital and print media.</p>
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="card" style="padding:28px 36px;">
+    <button type="button" class="submit-btn" id="submitBtn" onclick="submitForm()">Submit Exit Form →</button>
+    <p class="sending-msg" id="sendingMsg">⏳ Submitting your form, please wait…</p>
+  </div>
+
+  </div><!-- /formWrap -->
+
+  <!-- SUCCESS -->
+  <div class="card success-screen" id="successScreen">
+    <div class="tick-circle">
+      <svg viewBox="0 0 30 30" fill="none"><path d="M5 15L12 22L25 8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2>Thank You!</h2>
+    <p>Your exit form has been submitted successfully. <span class="gold">Congratulations on completing your Disenosys program.</span><br><br>Our placement team will be in touch soon. Wishing you a strong start to your automotive engineering career.</p>
+  </div>
+
+  <div class="footer">
+    Disenosys Edtech Pvt Ltd · ISO 9001:2015 · ASDC Affiliated · NSDCA Accredited<br>
+    hr@disenosys.com · +91 91500 21444
+  </div>
+
+</div>
+
+<script>
+function updateConsentName(){
+  const v = document.getElementById('fullName').value.trim();
+  document.getElementById('consentName').textContent = v || 'the student';
+}
+
+function toggleRow(id){
+  const cb = document.getElementById('cb-'+id);
+  const row = document.getElementById('row-'+id);
+  const s = document.getElementById('start-'+id);
+  const e = document.getElementById('end-'+id);
+  const on = cb.checked;
+  s.disabled = !on; e.disabled = !on;
+  if(on){ row.classList.add('row-active'); s.focus(); }
+  else { row.classList.remove('row-active'); s.value=''; e.value=''; }
+}
+
+function vf(el, ok){
+  const p = el.closest('.fg') || el.parentElement;
+  if(!ok){ p.classList.add('fe'); return false; }
+  p.classList.remove('fe'); return true;
+}
+
+async function submitForm(){
+  let ok = true;
+  const req = [
+    {id:'fullName',   fn: v=>v.trim()},
+    {id:'email',      fn: v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)},
+    {id:'phone',      fn: v=>v.trim()},
+    {id:'degree',     fn: v=>v},
+    {id:'empStatus',  fn: v=>v},
+    {id:'q1',         fn: v=>v.trim()},
+    {id:'q2',         fn: v=>v.trim()},
+    {id:'q3',         fn: v=>v.trim()},
+    {id:'q4',         fn: v=>v.trim()},
+    {id:'q5',         fn: v=>v.trim()},
+    {id:'testimonial',fn: v=>v.trim()},
+  ];
+  req.forEach(r=>{
+    const el = document.getElementById(r.id);
+    if(!vf(el, r.fn(el.value))) ok = false;
+  });
+
+  const rated = document.querySelector('input[name="Overall Rating"]:checked');
+  if(!rated){ document.getElementById('ratingErr').style.display='block'; ok=false; }
+  else document.getElementById('ratingErr').style.display='none';
+
+  const anyProg = document.querySelectorAll('.prog-cb:checked').length > 0;
+  const pe = document.getElementById('progErr');
+  if(!anyProg){ pe.style.display='block'; ok=false; } else pe.style.display='none';
+
+  if(!ok){
+    const first = document.querySelector('.fe');
+    if(first) first.scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+
+  // Build form data for Formspree
+  const ids = ['biw','trims','masters','dsst01','dsst02','dspt04','dspt01','dspt02','dspt03','dsbw01','dsbw02','dscd01'];
+  const progLabels = {
+    biw:'PG Diploma – BIW', trims:'PG Diploma – Plastic Trims', masters:'Masters Program',
+    dsst01:'DSST01 – CATIA V5 Foundations', dsst02:'DSST02 – Advanced CATIA Surfacing',
+    dspt04:'DSPT04 – Surface Remastering', dspt01:'DSPT01 – Fundamentals of Plastic Trims',
+    dspt02:'DSPT02 – Closed Volume & Engr Features', dspt03:'DSPT03 – Solid Remastering',
+    dsbw01:'DSBW01 – Fundamentals of BIW', dsbw02:'DSBW02 – BIW Brackets & Reinforcements',
+    dscd01:'DSCD01 – Concept Design & Master Sections'
+  };
+
+  const data = {
+    'Full Name':        document.getElementById('fullName').value,
+    'Email':            document.getElementById('email').value,
+    'Phone':            document.getElementById('phone').value,
+    'LinkedIn':         document.getElementById('linkedin').value,
+    'Degree':           document.getElementById('degree').value,
+    'Current Status':   document.getElementById('empStatus').value,
+    'Overall Rating':   rated.value + ' / 10',
+    'Industry Readiness':    document.getElementById('q1').value,
+    'Skill Breakthrough':    document.getElementById('q2').value,
+    'Mentorship Quality':    document.getElementById('q3').value,
+    'Confidence Growth':     document.getElementById('q4').value,
+    'Recommendation to Peers': document.getElementById('q5').value,
+    'Suggestions':           document.getElementById('q6').value,
+    'Would Recommend':       document.getElementById('recommend').value,
+    'Testimonial':           document.getElementById('testimonial').value,
+    'Photo Permission':      document.getElementById('photoConsent').value,
+    'Consent Given':         document.getElementById('consent').checked ? 'Yes' : 'No',
+  };
+
+  // Add selected programs with dates
+  let progSummary = [];
+  ids.forEach(id=>{
+    const cb = document.getElementById('cb-'+id);
+    if(cb && cb.checked){
+      const s = document.getElementById('start-'+id).value;
+      const e = document.getElementById('end-'+id).value;
+      progSummary.push(progLabels[id] + ' | Start: '+(s||'—')+' | End: '+(e||'—'));
+    }
+  });
+  data['Programs Completed'] = progSummary.join('\n');
+
+  // Show sending state
+  const btn = document.getElementById('submitBtn');
+  const msg = document.getElementById('sendingMsg');
+  btn.disabled = true;
+  btn.textContent = 'Submitting…';
+  msg.style.display = 'block';
+
+  try {
+    const res = await fetch('https://formspree.io/f/xvznqall', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    if(res.ok){
+      document.getElementById('formWrap').style.display='none';
+      const s = document.getElementById('successScreen');
+      s.style.display='block';
+      s.scrollIntoView({behavior:'smooth'});
+    } else {
+      btn.disabled = false;
+      btn.textContent = 'Submit Exit Form →';
+      msg.style.display='none';
+      alert('Something went wrong. Please try again or email hr@disenosys.com');
+    }
+  } catch(err){
+    btn.disabled = false;
+    btn.textContent = 'Submit Exit Form →';
+    msg.style.display='none';
+    alert('Network error. Please check your connection and try again.');
+  }
+}
+</script>
+</body>
+</html>
